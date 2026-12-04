@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
+        env_ignore_empty=True,
         extra="ignore",
     )
 
@@ -54,6 +55,14 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = 8080
     api_auth_token: str = ""
+
+    @field_validator("discord_guild_id", "nba_season", "nfl_season", mode="before")
+    @classmethod
+    def _blank_to_none(cls, value: object) -> object:
+        """Treat blank/whitespace .env values (e.g. `NBA_SEASON=`) as unset."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
 
 def get_settings() -> Settings:

@@ -141,10 +141,16 @@ class ConsistencyBot(commands.Bot):
 
 def main() -> None:
     settings = get_settings()
-    if not settings.discord_token or settings.discord_token == "your_discord_bot_token_here":
+    if not settings.discord_token:
         raise SystemExit(
             "DISCORD_TOKEN is not set. Copy .env.example to .env and add your Discord bot token. "
             "See README.md for step-by-step Discord Developer Portal setup."
+        )
+    if settings.discord_token == "your_discord_bot_token_here":
+        raise SystemExit(
+            "DISCORD_TOKEN in your .env file is still the placeholder. Open .env, replace "
+            "your_discord_bot_token_here with the token from the Discord Developer Portal "
+            "(Bot -> Reset Token), save, and run again."
         )
     bot = ConsistencyBot(settings)
     bot.run(settings.discord_token)

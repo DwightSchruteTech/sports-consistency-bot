@@ -83,7 +83,9 @@ Copy the example environment file and add your token:
 cp .env.example .env
 ```
 
-Open `.env` in any text editor and set:
+`.env` starts with a dot, so Finder hides it. On a Mac, open it with `open -e .env` (TextEdit) or use any code editor. Blank values such as `DISCORD_GUILD_ID=`, `NBA_SEASON=` and `NFL_SEASON=` are fine and mean "not set".
+
+Open `.env` and set:
 
 ```env
 DISCORD_TOKEN=paste_your_discord_bot_token_here
@@ -125,7 +127,7 @@ To stop the bot later: `docker compose down`.
 ### Option B: Run Locally with `uv` (No Docker Required)
 
 1. Install `uv` (fast Python package manager):
-   - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` then **close and reopen Terminal** so the `uv` command is found. `uv` downloads the right Python (3.12+) automatically.
    - Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 2. Install dependencies:
    ```bash
