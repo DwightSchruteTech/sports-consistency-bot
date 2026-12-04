@@ -1,0 +1,26 @@
+services:
+  bot:
+    build: .
+    container_name: sports-consistency-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "sqlite+aiosqlite:////app/data/consistency.db"
+    volumes:
+      - ./data:/app/data
+
+  # Optional: Uncomment to also run the CourtSense macOS FastAPI bridge
+  # api:
+  #   build: .
+  #   container_name: sports-consistency-api
+  #   restart: unless-stopped
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     DATABASE_URL: "sqlite+aiosqlite:////app/data/consistency.db"
+  #   command: ["sh", "-c", "uv sync --extra api && uvicorn api.app:app --host 0.0.0.0 --port 8080"]
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - ./data:/app/data
